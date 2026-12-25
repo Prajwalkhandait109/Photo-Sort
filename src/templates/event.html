@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ event.name }} · Find My Photos{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ event.name }}</h1>
+  <p class="muted">Upload a clear selfie. We'll match it against this event's photos.</p>
+  <form action="/event/{{ event.slug }}/match" method="post" enctype="multipart/form-data">
+    <label for="selfie">Your face scan / selfie</label>
+    <input type="file" name="selfie" id="selfie" accept="image/*" capture="user" required />
+    <label for="threshold">Match strictness (lower = stricter, default 0.6)</label>
+    <input type="number" name="threshold" id="threshold" value="0.6" step="0.05" min="0.3" max="0.9" />
+    <p></p>
+    <button type="submit">Find My Photos</button>
+  </form>
+
+  <p class="muted" style="margin-top:1.5rem;font-size:.85rem;">
+    <strong>Privacy:</strong> your selfie is processed in memory only and is
+    <em>not stored</em>. We compute a numeric face signature, compare it against
+    this event's photos, and discard the selfie immediately.
+  </p>
+
+  <p style="margin-top:1rem;"><a href="/" class="muted">&larr; All events</a></p>
+</div>
+{% endblock %}

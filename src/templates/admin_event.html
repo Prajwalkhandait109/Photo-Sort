@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Admin · {{ event.name }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ event.name }}</h1>
+  <p class="muted">
+    Slug: <code>{{ event.slug }}</code> ·
+    Public link: <a href="/event/{{ event.slug }}">/event/{{ event.slug }}</a>
+  </p>
+  <form action="/admin/events/{{ event.id }}/upload" method="post" enctype="multipart/form-data">
+    <label for="files">Select photos (JPG/PNG, multiple)</label>
+    <input type="file" name="files" id="files" accept="image/jpeg,image/png" multiple required />
+    <p></p>
+    <button type="submit">Upload &amp; Index</button>
+  </form>
+  <p style="margin-top:1rem;"><a href="/admin" class="muted">&larr; All events</a></p>
+</div>
+
+<div class="card">
+  <h2>Indexed Photos ({{ photos|length }})</h2>
+  {% if photos %}
+    <div class="grid">
+      {% for p in photos %}
+        <div>
+          <a href="/photo/{{ p.id }}" target="_blank">
+            <img src="/photo/{{ p.id }}" alt="{{ p.filename }}" />
+          </a>
+          <div class="row">
+            <span class="muted">#{{ p.id }} · {{ p.filename }}</span>
+          </div>
+          <form class="inline" action="/admin/photos/{{ p.id }}/delete" method="post"
+                onsubmit="return confirm('Delete this photo?');">
+            <button type="submit" style="background:#ef4444;color:white;">Delete</button>
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">No photos in this event yet. Upload some above.</p>
+  {% endif %}
+</div>
+{% endblock %}

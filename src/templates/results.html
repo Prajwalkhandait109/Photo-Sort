@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ event.name }} · Your Photos{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Your Photos · {{ event.name }}</h1>
+  {% if error %}
+    <p class="err">{{ error }}</p>
+    <a href="/event/{{ event.slug }}"><button>Try Again</button></a>
+  {% elif matches %}
+    <p class="muted">Found {{ matches|length }} photo(s) you appear in.</p>
+    <div class="grid">
+      {% for m in matches %}
+        <a href="/photo/{{ m.id }}" target="_blank" download>
+          <img src="/photo/{{ m.id }}" alt="{{ m.filename }}" />
+        </a>
+      {% endfor %}
+    </div>
+    <p></p>
+    <a href="/event/{{ event.slug }}"><button>Search Again</button></a>
+  {% else %}
+    <p class="muted">No matching photos found in this event. Try lowering strictness or use a clearer selfie.</p>
+    <a href="/event/{{ event.slug }}"><button>Try Again</button></a>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Photo Sort · Events{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Find your photos</h1>
+  <p class="muted">Pick the event you attended, then upload a selfie.</p>
+
+  {% if events %}
+    <div class="grid">
+      {% for e in events %}
+        <a href="/event/{{ e.slug }}" style="text-decoration:none;color:inherit;">
+          <div class="card" style="margin:0;background:#0f172a;border:1px solid #334155;">
+            <strong>{{ e.name }}</strong>
+            <div class="muted">/{{ e.slug }} · {{ e.photo_count }} photo(s)</div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">No events have been created yet. Ask the photographer to set one up.</p>
+  {% endif %}
+</div>
+{% endblock %}

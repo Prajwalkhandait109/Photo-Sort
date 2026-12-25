@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Admin · Events{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Events</h1>
+  <p class="muted">Create one event per shoot. Each event is an isolated photo library.</p>
+  <form action="/admin/events" method="post">
+    <label for="name">Event name</label>
+    <input type="text" name="name" id="name" required style="padding:.5rem;border-radius:6px;border:1px solid #334155;background:#0f172a;color:var(--fg);width:100%;" />
+    <label for="slug">Slug (optional, used in URL)</label>
+    <input type="text" name="slug" id="slug" placeholder="auto-generated from name" style="padding:.5rem;border-radius:6px;border:1px solid #334155;background:#0f172a;color:var(--fg);width:100%;" />
+    <p></p>
+    <button type="submit">Create Event</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>All Events ({{ events|length }})</h2>
+  {% if events %}
+    <div class="grid">
+      {% for e in events %}
+        <div class="card" style="margin:0;background:#0f172a;border:1px solid #334155;">
+          <strong>{{ e.name }}</strong>
+          <div class="muted">/{{ e.slug }} · {{ e.photo_count }} photo(s)</div>
+          <p></p>
+          <a href="/admin/events/{{ e.id }}"><button>Manage</button></a>
+          {% if e.id != 1 %}
+            <form class="inline" action="/admin/events/{{ e.id }}/delete" method="post"
+                  onsubmit="return confirm('Delete event {{ e.name }} and ALL its photos?');">
+              <button type="submit" style="background:#ef4444;color:white;">Delete</button>
+            </form>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">No events yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

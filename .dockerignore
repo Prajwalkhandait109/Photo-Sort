@@ -1,0 +1,10 @@
+data/
+venv/
+.venv/
+.git/
+.pytest_cache/
+__pycache__/
+tests/
+*.md
+face_recognition_models-master/
+sorted_photos/
